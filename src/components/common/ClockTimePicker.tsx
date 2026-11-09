@@ -1,11 +1,18 @@
 import dayjs from 'dayjs';
+import type { Dayjs } from 'dayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DesktopTimePicker } from '@mui/x-date-pickers/DesktopTimePicker';
 import { renderTimeViewClock } from '@mui/x-date-pickers/timeViewRenderers';
 import styles from '../../styles/DayTracker.module.css';
 
-const convertTimeTextToDayjs = (timeText) => {
+interface ClockTimePickerProps {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+}
+
+const convertTimeTextToDayjs = (timeText: string): Dayjs | null => {
   if (!timeText) {
     return null;
   }
@@ -13,8 +20,12 @@ const convertTimeTextToDayjs = (timeText) => {
   return dayjs().hour(hours).minute(minutes).second(0);
 };
 
-const ClockTimePicker = ({ label, value, onChange }) => {
-  const handleTimeChange = (newDayjsValue) => {
+const ClockTimePicker = ({
+  label,
+  value,
+  onChange,
+}: ClockTimePickerProps) => {
+  const handleTimeChange = (newDayjsValue: Dayjs | null): void => {
     if (!newDayjsValue || !newDayjsValue.isValid()) {
       onChange('');
       return;

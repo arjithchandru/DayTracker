@@ -1,7 +1,16 @@
 import { TASK_COLOR_PALETTE } from '../../constants/dayTrackerConstants';
+import type { TaskColorClass } from '../../types';
 import styles from '../../styles/DayTracker.module.css';
 
-const ColorSwatchPicker = ({ selectedColorClass, onSelectColor }) => {
+interface ColorSwatchPickerProps {
+  selectedColorClass: TaskColorClass;
+  onSelectColor: (colorClass: TaskColorClass) => void;
+}
+
+const ColorSwatchPicker = ({
+  selectedColorClass,
+  onSelectColor,
+}: ColorSwatchPickerProps) => {
   return (
     <div className={styles.formFieldGroup}>
       <span className={styles.fieldLabel}>Task Color</span>

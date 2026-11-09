@@ -1,4 +1,15 @@
+import type { ChangeEvent } from 'react';
 import styles from '../../styles/DayTracker.module.css';
+
+interface FormInputProps {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  isRequired?: boolean;
+  isMultiline?: boolean;
+}
 
 const FormInput = ({
   id,
@@ -8,8 +19,10 @@ const FormInput = ({
   placeholder,
   isRequired = false,
   isMultiline = false,
-}) => {
-  const handleInputChange = (event) => {
+}: FormInputProps) => {
+  const handleInputChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ): void => {
     onChange(event.target.value);
   };
 

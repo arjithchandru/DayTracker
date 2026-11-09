@@ -9,10 +9,13 @@ import TaskInputPanel from './components/leftPanel/TaskInputPanel';
 import ProductivityInsightsPanel from './components/rightPanel/ProductivityInsightsPanel';
 import DayTimelineComparisonPanel from './components/bottomPanel/DayTimelineComparisonPanel';
 import styles from './styles/DayTracker.module.css';
+import type { Scenario, Task } from './types';
 
 const App = () => {
-  const [scenarios, setScenarios] = useState(() => loadInitialScenarios());
-  const [activeScenarioId, setActiveScenarioId] = useState(
+  const [scenarios, setScenarios] = useState<Scenario[]>(() =>
+    loadInitialScenarios()
+  );
+  const [activeScenarioId, setActiveScenarioId] = useState<string>(
     () => loadInitialScenarios()[0].id
   );
 
@@ -20,20 +23,24 @@ const App = () => {
     scenarios.find((scenario) => scenario.id === activeScenarioId) ||
     scenarios[0];
 
-  const updateScenariosState = (updatedScenarios) => {
+  const updateScenariosState = (updatedScenarios: Scenario[]): void => {
     setScenarios(updatedScenarios);
     saveScenariosToStorage(updatedScenarios);
   };
 
-  const handleAddScenario = () => {
+  const handleAddScenario = (): void => {
     if (scenarios.length >= MAX_SCENARIOS_ALLOWED) {
       return;
     }
+
     let nextNumber = 1;
-    while (scenarios.some((scenario) => scenario.name === `Scenario ${nextNumber}`)) {
-    nextNumber += 1;
-  }
-    const newScenario = {
+    while (
+      scenarios.some((scenario) => scenario.name === `Scenario ${nextNumber}`)
+    ) {
+      nextNumber += 1;
+    }
+
+    const newScenario: Scenario = {
       id: `scenario-${Date.now()}`,
       name: `Scenario ${nextNumber}`,
       tasks: [],
@@ -43,7 +50,7 @@ const App = () => {
     setActiveScenarioId(newScenario.id);
   };
 
-  const handleAddTaskToActiveScenario = (newTask) => {
+  const handleAddTaskToActiveScenario = (newTask: Task): void => {
     const updatedScenarios = scenarios.map((scenario) => {
       if (scenario.id !== activeScenario.id) {
         return scenario;
@@ -56,7 +63,7 @@ const App = () => {
     updateScenariosState(updatedScenarios);
   };
 
-  const handleDeleteTaskFromActiveScenario = (taskId) => {
+  const handleDeleteTaskFromActiveScenario = (taskId: string): void => {
     const updatedScenarios = scenarios.map((scenario) => {
       if (scenario.id !== activeScenario.id) {
         return scenario;
@@ -69,23 +76,29 @@ const App = () => {
     updateScenariosState(updatedScenarios);
   };
 
-  const handleRemoveScenario = (scenarioId) => {
-  if (scenarios.length <= 1) return;
+  const handleRemoveScenario = (scenarioId: string): void => {
+    if (scenarios.length <= 1) {
+      return;
+    }
 
-  const removedIndex = scenarios.findIndex(
-    (scenario) => scenario.id === scenarioId
-  );
-  const remainingScenarios = scenarios.filter(
-    (scenario) => scenario.id !== scenarioId
-  );
+    const removedIndex = scenarios.findIndex(
+      (scenario) => scenario.id === scenarioId
+    );
+    if (removedIndex === -1) {
+      return;
+    }
 
-  updateScenariosState(remainingScenarios);
+    const remainingScenarios = scenarios.filter(
+      (scenario) => scenario.id !== scenarioId
+    );
 
-  if (activeScenarioId === scenarioId) {
-    const nextIndex = Math.min(removedIndex, remainingScenarios.length - 1);
-    setActiveScenarioId(remainingScenarios[nextIndex].id);
-  }
-};
+    updateScenariosState(remainingScenarios);
+
+    if (activeScenarioId === scenarioId) {
+      const nextIndex = Math.min(removedIndex, remainingScenarios.length - 1);
+      setActiveScenarioId(remainingScenarios[nextIndex].id);
+    }
+  };
 
   return (
     <div className={styles.appWorkspace}>

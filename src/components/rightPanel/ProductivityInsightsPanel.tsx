@@ -4,8 +4,17 @@ import {
   formatDurationFromMinutes,
 } from '../../utils/timeUtils';
 import styles from '../../styles/DayTracker.module.css';
+import type { Scenario } from '../../types';
 
-const ProductivityInsightsPanel = ({ activeScenario, allScenarios }) => {
+interface ProductivityInsightsPanelProps {
+  activeScenario: Scenario;
+  allScenarios: Scenario[];
+}
+
+const ProductivityInsightsPanel = ({
+  activeScenario,
+  allScenarios,
+}: ProductivityInsightsPanelProps) => {
   const {
     categoryTotals,
     longNonProductiveTasks,
@@ -49,9 +58,7 @@ const ProductivityInsightsPanel = ({ activeScenario, allScenarios }) => {
       </div>
 
       <div className={styles.optimizationContainer}>
-        <h3 className={styles.subHeading}>
-          Time Optimization Opportunities
-        </h3>
+        <h3 className={styles.subHeading}>Time Optimization Opportunities</h3>
 
         <div className={styles.alertGroup}>
           <h4 className={styles.alertGroupTitle}>

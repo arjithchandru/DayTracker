@@ -2,15 +2,23 @@ import {
   convertTimeStringToMinutes,
   convertMinutesToTimeString,
 } from './timeUtils';
+import type { Task, TaskFormValues, TaskValidationResult } from '../types';
 
-export const findDuplicateTaskByName = (existingTasks, candidateTaskName) => {
+export const findDuplicateTaskByName = (
+  existingTasks: Task[],
+  candidateTaskName: string
+): Task | undefined => {
   const normalizedCandidate = candidateTaskName.trim().toLowerCase();
   return existingTasks.find(
     (task) => task.taskName.trim().toLowerCase() === normalizedCandidate
   );
 };
 
-export const findOverlappingTask = (existingTasks, startMinutes, endMinutes) => {
+export const findOverlappingTask = (
+  existingTasks: Task[],
+  startMinutes: number,
+  endMinutes: number
+): Task | undefined => {
   return existingTasks.find((existingTask) => {
     return (
       startMinutes < existingTask.endMinutes &&
@@ -19,7 +27,10 @@ export const findOverlappingTask = (existingTasks, startMinutes, endMinutes) => 
   });
 };
 
-export const validateTaskFormInput = (formValues, existingTasks) => {
+export const validateTaskFormInput = (
+  formValues: TaskFormValues,
+  existingTasks: Task[]
+): TaskValidationResult => {
   const trimmedName = formValues.taskName ? formValues.taskName.trim() : '';
 
   if (!trimmedName) {
@@ -61,8 +72,12 @@ export const validateTaskFormInput = (formValues, existingTasks) => {
   );
 
   if (conflictingTask) {
-    const conflictStart = convertMinutesToTimeString(conflictingTask.startMinutes);
-    const conflictEnd = convertMinutesToTimeString(conflictingTask.endMinutes);
+    const conflictStart = convertMinutesToTimeString(
+      conflictingTask.startMinutes
+    );
+    const conflictEnd = convertMinutesToTimeString(
+      conflictingTask.endMinutes
+    );
     return {
       isValid: false,
       errorMessage: `Time overlaps with "${conflictingTask.taskName}" (${conflictStart} - ${conflictEnd}). Please adjust the hours or provide a new time slot.`,

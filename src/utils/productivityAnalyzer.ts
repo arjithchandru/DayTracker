@@ -4,9 +4,16 @@ import {
   TASK_CATEGORIES,
 } from '../constants/dayTrackerConstants';
 import { sortTasksByStartTime } from './timeUtils';
+import type {
+  CategoryTotals,
+  DaySegment,
+  GapSegment,
+  ScenarioProductivityAnalysis,
+  Task,
+} from '../types';
 
-export const calculateCategoryTotals = (tasks) => {
-  const totals = {
+export const calculateCategoryTotals = (tasks: Task[]): CategoryTotals => {
+  const totals: CategoryTotals = {
     productiveMinutes: 0,
     neutralMinutes: 0,
     nonProductiveMinutes: 0,
@@ -34,7 +41,7 @@ export const calculateCategoryTotals = (tasks) => {
   return totals;
 };
 
-export const findExceedingNonProductiveTasks = (tasks) => {
+export const findExceedingNonProductiveTasks = (tasks: Task[]): Task[] => {
   return tasks.filter((task) => {
     const duration = task.endMinutes - task.startMinutes;
     return (
@@ -44,15 +51,14 @@ export const findExceedingNonProductiveTasks = (tasks) => {
   });
 };
 
-// Builds continuous 24h segments including untracked gaps for timeline & optimization
-export const buildDaySegmentsWithGaps = (tasks) => {
+export const buildDaySegmentsWithGaps = (tasks: Task[]): DaySegment[] => {
   const sortedTasks = sortTasksByStartTime(tasks);
-  const segments = [];
+  const segments: DaySegment[] = [];
   let cursorMinutes = 0;
 
   sortedTasks.forEach((task) => {
     if (task.startMinutes > cursorMinutes) {
-      segments.push({
+      const gap: GapSegment = {
         id: `gap-${cursorMinutes}-${task.startMinutes}`,
         isGap: true,
         taskName: 'Untracked Time Gap',
@@ -60,7 +66,8 @@ export const buildDaySegmentsWithGaps = (tasks) => {
         endMinutes: task.startMinutes,
         durationMinutes: task.startMinutes - cursorMinutes,
         colorClass: 'taskColorUntrackedGap',
-      });
+      };
+      segments.push(gap);
     }
 
     segments.push({
@@ -87,11 +94,15 @@ export const buildDaySegmentsWithGaps = (tasks) => {
   return segments;
 };
 
-export const analyzeScenarioProductivity = (tasks) => {
+export const analyzeScenarioProductivity = (
+  tasks: Task[]
+): ScenarioProductivityAnalysis => {
   const categoryTotals = calculateCategoryTotals(tasks);
   const longNonProductiveTasks = findExceedingNonProductiveTasks(tasks);
   const daySegments = buildDaySegmentsWithGaps(tasks);
-  const untrackedGaps = daySegments.filter((segment) => segment.isGap);
+  const untrackedGaps = daySegments.filter(
+    (segment): segment is GapSegment => segment.isGap
+  );
 
   return {
     categoryTotals,

@@ -14,7 +14,7 @@ DayTracker is a 24-hour day planner. Add tasks to a daily schedule, group time b
 
 ## How the App Works
 
-The app keeps the scenario list in `App.jsx`. Each scenario contains its own tasks. The active scenario is shown in the task form and productivity panel. The timeline displays all scenarios.
+The app keeps the scenario list in `src/App.tsx`. Each scenario contains its own tasks. The active scenario is shown in the task form and productivity panel. The timeline displays all scenarios.
 
 ```mermaid
 flowchart TD
@@ -86,6 +86,8 @@ src/
 ├── services/
 ├── styles/
 ├── utils/
-├── App.jsx
-└── main.jsx
+├── App.tsx
+├── main.tsx
+├── types.ts
+└── vite-env.d.ts
 ```

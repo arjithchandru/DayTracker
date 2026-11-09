@@ -8,8 +8,17 @@ import {
   formatDurationFromMinutes,
 } from '../../utils/timeUtils';
 import styles from '../../styles/DayTracker.module.css';
+import type { Scenario } from '../../types';
 
-const DayTimelineComparisonPanel = ({ scenarios, activeScenarioId }) => {
+interface DayTimelineComparisonPanelProps {
+  scenarios: Scenario[];
+  activeScenarioId: string;
+}
+
+const DayTimelineComparisonPanel = ({
+  scenarios,
+  activeScenarioId,
+}: DayTimelineComparisonPanelProps) => {
   return (
     <section className={styles.bottomTimelineCard}>
       <div className={styles.timelineHeaderRow}>

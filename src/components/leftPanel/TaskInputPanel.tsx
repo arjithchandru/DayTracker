@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import {
   TASK_CATEGORIES,
   TASK_CATEGORY_OPTIONS,
@@ -16,8 +17,15 @@ import ClockTimePicker from '../common/ClockTimePicker';
 import ColorSwatchPicker from '../common/ColorSwatchPicker';
 import ActionButton from '../common/ActionButton';
 import styles from '../../styles/DayTracker.module.css';
+import type { Scenario, Task, TaskFormValues } from '../../types';
 
-const INITIAL_FORM_STATE = {
+interface TaskInputPanelProps {
+  activeScenario: Scenario;
+  onAddTask: (task: Task) => void;
+  onDeleteTask: (taskId: string) => void;
+}
+
+const INITIAL_FORM_STATE: TaskFormValues = {
   taskName: '',
   description: '',
   category: TASK_CATEGORIES.PRODUCTIVE,
@@ -26,11 +34,19 @@ const INITIAL_FORM_STATE = {
   colorClass: TASK_COLOR_PALETTE[0].cssClass,
 };
 
-const TaskInputPanel = ({ activeScenario, onAddTask, onDeleteTask }) => {
-  const [formState, setFormState] = useState(INITIAL_FORM_STATE);
+const TaskInputPanel = ({
+  activeScenario,
+  onAddTask,
+  onDeleteTask,
+}: TaskInputPanelProps) => {
+  const [formState, setFormState] =
+    useState<TaskFormValues>(INITIAL_FORM_STATE);
   const [validationError, setValidationError] = useState('');
 
-  const updateFormField = (fieldName, value) => {
+  const updateFormField = <K extends keyof TaskFormValues,>(
+    fieldName: K,
+    value: TaskFormValues[K]
+  ): void => {
     setFormState((previous) => ({
       ...previous,
       [fieldName]: value,
@@ -40,7 +56,7 @@ const TaskInputPanel = ({ activeScenario, onAddTask, onDeleteTask }) => {
     }
   };
 
-  const handleFormSubmit = (event) => {
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
 
     const validationResult = validateTaskFormInput(
@@ -53,7 +69,7 @@ const TaskInputPanel = ({ activeScenario, onAddTask, onDeleteTask }) => {
       return;
     }
 
-    const newTask = {
+    const newTask: Task = {
       id: `task-${Date.now()}`,
       taskName: formState.taskName.trim(),
       description: formState.description.trim(),

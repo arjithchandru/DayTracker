@@ -1,6 +1,15 @@
 import { MAX_SCENARIOS_ALLOWED } from '../../constants/dayTrackerConstants';
 import ActionButton from '../common/ActionButton';
 import styles from '../../styles/DayTracker.module.css';
+import type { Scenario } from '../../types';
+
+interface ScenarioManagerBarProps {
+  scenarios: Scenario[];
+  activeScenarioId: string;
+  onSelectScenario: (scenarioId: string) => void;
+  onAddScenario: () => void;
+  onRemoveScenario: (scenarioId: string) => void;
+}
 
 const ScenarioManagerBar = ({
   scenarios,
@@ -8,7 +17,7 @@ const ScenarioManagerBar = ({
   onSelectScenario,
   onAddScenario,
   onRemoveScenario,
-}) => {
+}: ScenarioManagerBarProps) => {
   const hasReachedScenarioLimit =
     scenarios.length >= MAX_SCENARIOS_ALLOWED;
 
@@ -31,10 +40,7 @@ const ScenarioManagerBar = ({
               : styles.scenarioTabButton;
 
             return (
-              <div
-                key={scenario.id}
-                className={styles.scenarioTabGroup}
-              >
+              <div key={scenario.id} className={styles.scenarioTabGroup}>
                 <button
                   type="button"
                   className={tabClass}

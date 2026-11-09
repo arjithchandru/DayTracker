@@ -1,4 +1,8 @@
-export const convertTimeStringToMinutes = (timeString) => {
+import type { Task } from '../types';
+
+export const convertTimeStringToMinutes = (
+  timeString: string
+): number | null => {
   if (!timeString || !timeString.includes(':')) {
     return null;
   }
@@ -12,7 +16,7 @@ export const convertTimeStringToMinutes = (timeString) => {
   return hours * 60 + minutes;
 };
 
-export const convertMinutesToTimeString = (totalMinutes) => {
+export const convertMinutesToTimeString = (totalMinutes: number): string => {
   const clampedMinutes = Math.max(0, Math.min(1440, totalMinutes));
   const hours = Math.floor(clampedMinutes / 60);
   const minutes = clampedMinutes % 60;
@@ -21,7 +25,7 @@ export const convertMinutesToTimeString = (totalMinutes) => {
   return `${paddedHours}:${paddedMinutes}`;
 };
 
-export const formatDurationFromMinutes = (totalMinutes) => {
+export const formatDurationFromMinutes = (totalMinutes: number): string => {
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
 
@@ -34,7 +38,7 @@ export const formatDurationFromMinutes = (totalMinutes) => {
   return `${hours}h ${minutes}m`;
 };
 
-export const sortTasksByStartTime = (tasks) => {
+export const sortTasksByStartTime = (tasks: Task[]): Task[] => {
   return [...tasks].sort((firstTask, secondTask) => {
     return firstTask.startMinutes - secondTask.startMinutes;
   });
